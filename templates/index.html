@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RouteX - Smart Pizza Delivery Time Planner">
+  <title>RouteX | Smart Delivery Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">R</span><span>Route<span class="orange">X</span><small>SMART DELIVERY PLANNER</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="mainNav">
+      <button class="nav-link active" data-page="home">Overview</button>
+      <button class="nav-link" data-page="dashboard">Dashboard</button>
+      <button class="nav-link" data-page="orders">Delivery Orders</button>
+      <button class="nav-link" data-page="map">Live Map</button>
+      <button class="nav-link" data-page="algorithms">Algorithms</button>
+    </nav>
+    <div class="top-status"><span class="status-dot"></span> Demo environment</div>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AI-POWERED DELIVERY INTELLIGENCE</div>
+          <h1>Smarter routes.<br><span class="gradient-text">Faster deliveries.</span></h1>
+          <p class="hero-description">Plan better pizza deliveries with intelligent route optimization and data-driven delivery time estimates.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="dashboard">Explore dashboard <span>↗</span></button>
+            <button class="btn btn-ghost" data-go="orders">Plan a delivery <span>→</span></button>
+          </div>
+          <div class="hero-proof"><div class="avatar-stack"><i>🍕</i><i>🛵</i><i>📍</i></div><span>One smart workspace for your delivery operations</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="pizza-3d"><div class="pizza-crust"><div class="pizza-cheese"><b>●</b><b>●</b><b>●</b><b>●</b><b>●</b><b>●</b><b>●</b></div></div></div>
+          <div class="float-card float-time"><span class="float-icon">⏱</span><div><strong>24 min</strong><small>Estimated delivery</small></div><span class="mini-trend">↘ 12%</span></div>
+          <div class="float-card float-route"><span class="float-icon">⌖</span><div><strong>Route optimized</strong><small>4 customer stops</small></div><span class="route-check">✓</span></div>
+          <div class="hero-glow"></div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><strong data-count="15">15</strong><span>Network locations</span></div>
+        <div><strong data-count="4">4</strong><span>Optimization methods</span></div>
+        <div><strong>AI <em>+</em></strong><span>Delivery intelligence</span></div>
+        <div><strong>24/7</strong><span>Planning workspace</span></div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">WORKSPACE</span><h2>Everything in one view</h2></div><p>Move from incoming orders to optimized delivery plans.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card" data-go="dashboard"><span class="feature-icon">▦</span><h3>Operations dashboard</h3><p>Monitor delivery performance, distance, and estimated time.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card" data-go="orders"><span class="feature-icon">＋</span><h3>Manage delivery orders</h3><p>Create a delivery batch by selecting customers and conditions.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card" data-go="map"><span class="feature-icon">⌖</span><h3>Explore delivery network</h3><p>View the restaurant and fourteen customer locations.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card" data-go="algorithms"><span class="feature-icon">⌘</span><h3>Compare algorithms</h3><p>Review optimization methods and their demo performance.</p><span class="card-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="page" id="dashboard">
+      <div class="page-heading"><div><span class="eyebrow">OVERVIEW / ANALYTICS</span><h1>Operations dashboard</h1><p>A snapshot of the current demonstration data.</p></div><span class="demo-pill">● MOCK DATA</span></div>
+      <div class="metric-grid">
+        <article class="metric-card"><span>Total orders</span><strong id="metricOrders">08</strong><small class="positive">↑ Demo batch volume</small><i>▤</i></article>
+        <article class="metric-card"><span>Total route distance</span><strong id="metricDistance">18.6 <small>km</small></strong><small>Illustrative network estimate</small><i>⌖</i></article>
+        <article class="metric-card"><span>Estimated delivery time</span><strong id="metricTime">32 <small>min</small></strong><small class="positive">Demo prediction</small><i>◷</i></article>
+        <article class="metric-card"><span>Prediction error (MAE)</span><strong>4.2 <small>min</small></strong><small>Placeholder evaluation value</small><i>⌁</i></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><h3>Delivery activity</h3><p>Illustrative orders across the day</p></div><span class="tag">TODAY · DEMO</span></div>
+          <div class="bar-chart" aria-label="Illustrative delivery activity chart">
+            <div class="bar-column"><span style="height:38%"></span><small>09 AM</small></div><div class="bar-column"><span style="height:55%"></span><small>11 AM</small></div><div class="bar-column"><span style="height:72%"></span><small>01 PM</small></div><div class="bar-column"><span style="height:48%"></span><small>03 PM</small></div><div class="bar-column"><span style="height:92%"></span><small>05 PM</small></div><div class="bar-column"><span style="height:66%"></span><small>07 PM</small></div><div class="bar-column"><span style="height:80%"></span><small>09 PM</small></div>
+          </div>
+        </article>
+      </div>
+      <article class="panel prediction-panel">
+        <div class="panel-head"><div><span class="eyebrow">MACHINE LEARNING</span><h3>Delivery time prediction</h3><p>Estimate an order's delivery duration with the Python Random Forest model.</p></div><span class="tag">ML MODEL</span></div>
+        <div class="lab-controls prediction-controls">
+          <label>Distance (km)<input id="predDistance" type="number" min="1" max="30" value="5" step="0.5"></label>
+          <label>Traffic<select id="predTraffic"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+          <label>Prep time (min)<input id="predPrep" type="number" min="5" max="60" value="15"></label>
+          <label>Weather<select id="predWeather"><option value="1">Clear</option><option value="2">Rain</option><option value="3">Bad weather</option></select></label>
+          <button class="btn btn-primary" id="runPrediction">Predict ETA ↗</button>
+        </div>
+        <div id="predictionOutput" class="lab-output"><span class="muted">Enter delivery conditions and run the model.</span></div>
+      </article>
+      <article class="panel recent-panel"><div class="panel-head"><div><h3>Recent delivery orders</h3><p>Example records in the demo dataset</p></div><button class="text-button" data-go="orders">Manage orders →</button></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Traffic</th><th>Time of day</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="orders">
+      <div class="page-heading"><div><span class="eyebrow">OPERATIONS / ORDER INPUT</span><h1>Delivery orders</h1><p>Build a delivery batch for route planning.</p></div><span class="demo-pill">● MOCK DATA</span></div>
+      <div class="orders-layout">
+        <article class="panel form-panel"><div class="panel-head"><div><h3>Add a delivery stop</h3><p>Select a customer and delivery conditions.</p></div><span class="form-symbol">＋</span></div>
+          <form id="orderForm">
+            <label for="customerSelect">Customer location</label><select id="customerSelect"><option value="">Choose customer</option></select>
+            <div class="form-two"><div><label for="timeSelect">Time of day</label><select id="timeSelect"><option>Morning</option><option selected>Afternoon</option><option>Evening</option></select></div><div><label for="trafficSelect">Traffic level</label><select id="trafficSelect"><option>Low</option><option selected>Medium</option><option>High</option></select></div></div>
+            <button class="btn btn-primary full-btn" type="submit">Add to delivery batch <span>＋</span></button>
+          </form>
+          <div class="form-hint">The restaurant is the starting and ending point for the planned route.</div>
+        </article>
+        <article class="panel batch-panel"><div class="panel-head"><div><h3>Current delivery batch</h3><p id="batchCount">0 customer stops selected</p></div><button class="text-button" id="clearOrders">Clear all</button></div>
+          <div id="orderList" class="order-list"><div class="empty-state"><span>⌖</span><b>No delivery stops yet</b><small>Add customers using the form.</small></div></div>
+          <button class="btn btn-primary full-btn" id="runOptimization" type="button">Run optimization <span>↗</span></button>
+          <p class="note">This demo generates illustrative results locally. Connect your Python algorithms for real results.</p>
+        </article>
+      </div>
+      <div id="optimizationResult" class="panel result-panel hidden"><div class="panel-head"><div><span class="eyebrow">DEMO OUTPUT</span><h3>Optimization summary</h3></div><span class="demo-pill">MOCK RESULT</span></div><div id="resultContent"></div><button class="btn btn-ghost" data-go="map">View route on map →</button></div>
+    </section>
+
+    <section class="page" id="map">
+      <div class="page-heading"><div><span class="eyebrow">NETWORK / VISUALIZATION</span><h1>Delivery network</h1><p>Restaurant hub and customer locations A–N.</p></div><span class="demo-pill">SCHEMATIC MAP</span></div>
+      <div class="map-layout">
+        <article class="panel map-panel"><div class="panel-head"><div><h3>Neighborhood route view</h3><p>Schematic layout · not geographic coordinates</p></div><span class="tag">15 LOCATIONS</span></div>
+          <div class="schematic-map" id="schematicMap">
+            <svg class="map-lines" viewBox="0 0 700 440" preserveAspectRatio="none" aria-hidden="true"><path d="M350 220 L105 80 L230 65 L350 220 L555 75 L610 190 L350 220 L570 350 L420 390 L350 220 L180 355 L65 250 L350 220 L90 145 L350 220" /></svg>
+            <div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-road road-three"></div>
+            <button class="map-node restaurant-node" style="left:50%;top:50%" title="Restaurant">🍕<small>Restaurant</small></button>
+            <button class="map-node" data-customer="A" style="left:15%;top:18%">A</button><button class="map-node" data-customer="B" style="left:33%;top:15%">B</button><button class="map-node" data-customer="C" style="left:78%;top:17%">C</button><button class="map-node" data-customer="D" style="left:88%;top:43%">D</button><button class="map-node" data-customer="E" style="left:81%;top:79%">E</button><button class="map-node" data-customer="F" style="left:60%;top:88%">F</button><button class="map-node" data-customer="G" style="left:27%;top:81%">G</button><button class="map-node" data-customer="H" style="left:9%;top:57%">H</button><button class="map-node" data-customer="I" style="left:18%;top:34%">I</button><button class="map-node" data-customer="J" style="left:45%;top:28%">J</button><button class="map-node" data-customer="K" style="left:66%;top:35%">K</button><button class="map-node" data-customer="L" style="left:68%;top:65%">L</button><button class="map-node" data-customer="M" style="left:43%;top:72%">M</button><button class="map-node" data-customer="N" style="left:35%;top:48%">N</button>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot hub"></i> Restaurant hub</span><span><i class="legend-dot customer"></i> Customer location</span><span><i class="legend-dot selected"></i> Selected stop</span></div>
+        </article>
+        <aside class="panel route-panel"><h3>Planned delivery route</h3><p>Stops selected in your current batch.</p><div id="mapRouteList" class="map-route-list"><span class="muted">No route planned yet. Add orders first.</span></div><div class="route-summary"><span>Estimated distance</span><b id="mapDistance">—</b></div><div class="route-summary"><span>Estimated time</span><b id="mapTime">—</b></div><button class="btn btn-ghost full-btn" data-go="orders">Edit delivery batch</button></aside>
+      </div>
+    </section>
+
+    <section class="page" id="algorithms">
+      <div class="page-heading"><div><span class="eyebrow">INTELLIGENCE / OPTIMIZATION</span><h1>Algorithm lab</h1><p>Understand and compare route-planning approaches.</p></div><span class="demo-pill">ILLUSTRATIVE METRICS</span></div>
+      <div class="algorithm-intro panel"><div><span class="eyebrow">ROUTE OPTIMIZATION</span><h2>Different strategies.<br><span class="gradient-text">One delivery goal.</span></h2><p>Compare simple heuristics and search-based optimization methods. Run the Python optimization engines directly from this workspace.</p></div><div class="algo-orbit">⌘<span>AI</span></div></div>
+      <div class="algorithm-grid">
+        <article class="algorithm-card"><span class="algo-number">01 / BASELINE</span><h3>Nearest Neighbor</h3><p>Repeatedly visits the closest unvisited customer. Fast and easy to understand, but not guaranteed to find the shortest route.</p><div class="algo-meta"><span>Strategy</span><b>Greedy heuristic</b></div><div class="algo-meta"><span>Use case</span><b>Quick baseline</b></div></article>
+        <article class="algorithm-card"><span class="algo-number">02 / LOCAL SEARCH</span><h3>Hill Climbing</h3><p>Improves a current route by exploring nearby alternatives. It may stop at a local optimum.</p><div class="algo-meta"><span>Strategy</span><b>Local improvement</b></div><div class="algo-meta"><span>Use case</span><b>Route refinement</b></div></article>
+        <article class="algorithm-card"><span class="algo-number">03 / EVOLUTIONARY</span><h3>Genetic Algorithm</h3><p>Searches a population of candidate routes using selection, crossover, and mutation.</p><div class="algo-meta"><span>Strategy</span><b>Population-based</b></div><div class="algo-meta"><span>Use case</span><b>Larger search spaces</b></div></article>
+      </div>
+      <article class="panel comparison-panel"><div class="panel-head"><div><h3>Demo performance comparison</h3><p>Illustrative values only — calculated by the Python optimization engines.</p></div><span class="tag">SAMPLE DATA</span></div><div class="table-wrap"><table><thead><tr><th>Method</th><th>Sample distance</th><th>Sample time</th><th>Execution time</th><th>MAE</th></tr></thead><tbody><tr><td>Nearest Neighbor</td><td>18.6 km</td><td>32 min</td><td>2.1 ms</td><td>4.2 min</td></tr><tr class="best-row"><td>Hill Climbing <span class="best-label">SAMPLE BEST</span></td><td>16.9 km</td><td>29 min</td><td>8.4 ms</td><td>3.8 min</td></tr><tr><td>Genetic Algorithm</td><td>17.2 km</td><td>30 min</td><td>41.0 ms</td><td>4.0 min</td></tr></tbody></table></div></article>
+      
+      <article class="panel lab-control-panel">
+        <div class="panel-head"><div><span class="eyebrow">LIVE PYTHON ENGINE</span><h3>Run an optimization</h3><p>Select a method and calculate a route using the Python backend.</p></div><span class="tag">PYTHON ACTIVE</span></div>
+        <div class="lab-controls">
+          <label>Algorithm
+            <select id="algorithmChoice">
+              <option value="ucs">Uniform Cost Search (UCS)</option>
+              <option value="astar">A* Search</option>
+              <option value="hill">Hill Climbing</option>
+              <option value="genetic">Genetic Algorithm</option>
+            </select>
+          </label>
+          <label>Customer stops
+            <select id="stopCount"><option>3</option><option selected>5</option><option>7</option><option>10</option></select>
+          </label>
+          <button class="btn btn-primary" id="runLab">Run Python algorithm ↗</button>
+        </div>
+        <div id="labOutput" class="lab-output"><span class="muted">Your algorithm results will appear here.</span></div>
+      </article>
+
+      <div class="notice"><b>Important academic note</b><p>UCS and A* are graph-search algorithms for finding paths between nodes. Hill Climbing and Genetic Algorithm can be used to optimize the order of multiple delivery stops. Keep these tasks distinct in your project explanation.</p></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#" data-page="home"><span class="brand-mark">R</span><span>Route<span class="orange">X</span></span></a><span>Smart Pizza Delivery Time Planner · University project prototype</span><span>Python-powered delivery intelligence</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  
+</body>
+</html>
